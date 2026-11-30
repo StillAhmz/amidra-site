@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amidra – Peptide Tracker</title>
+<meta name="description" content="Amidra is a training and peptide tracker for iPhone: a daily plan, quick dose logging for vials, pens and tablets, a Body Age estimate and an honest library.">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<style>
+:root { --paper: #F3F4F8; --sheet: #FFFFFF; --ink: #101935; --muted: #5A6280; --line: #DCDFEA; --link: #2B47E8; --gold: #FFC531; --hero-top: #25308A; --hero-bottom: #0B1026; color-scheme: light }
+@media (prefers-color-scheme: dark) { :root { --paper: #0B1026; --sheet: #161D3D; --ink: #F3F4F8; --muted: #A3AAC6; --line: #2A3156; --link: #9AA8FF; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)) }
+header { background: linear-gradient(180deg, var(--hero-top), var(--hero-bottom)); color: #FFFFFF; padding-block: 56px 48px; text-align: center }
+header img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45) }
+h1 { font-weight: 900; font-size: clamp(38px, 8vw, 56px); line-height: 1; letter-spacing: -0.02em; margin: 24px 0 6px; text-wrap: balance }
+.kicker { color: var(--gold); font-weight: 700; font-size: 18px; margin: 0 }
+.lead { color: #DDE0FF; font-size: 20px; max-width: 34ch; margin: 18px auto 0; text-wrap: balance }
+.status { display: inline-block; margin-top: 26px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: #FFFFFF; font-weight: 600; font-size: 15px }
+main { padding-block: 40px 24px }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px }
+.grid .card:last-child { grid-column: 1 / -1 }
+.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; min-width: 0 }
+h2 { font-weight: 800; font-size: 20px; margin: 0 0 6px }
+.card p { margin: 0; color: var(--muted) }
+.note { color: var(--muted); font-size: 15px; max-width: 66ch; margin: 32px 0 0 }
+footer { border-top: 1px solid var(--line); margin-top: 40px; padding-block: 24px 48px; font-size: 15px; color: var(--muted) }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 8px }
+a { color: var(--link) }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="/icon.png" alt="The Amidra app icon: a gold ring in three parts">
+    <h1>Amidra</h1>
+    <p class="kicker">Peptide Tracker for iPhone</p>
+    <p class="lead">Train, walk and log your dose: three parts of every day.</p>
+    <span class="status">Coming soon to the App Store</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="grid">
+    <section class="card">
+      <h2>Your daily plan</h2>
+      <p>A short plan each day: train, hit your steps and log your dose. Do all three and the day turns gold.</p>
+    </section>
+    <section class="card">
+      <h2>Quick, accurate logging</h2>
+      <p>Log vials, pens and tablets in seconds and see what is left. You enter the dose you were prescribed or set yourself; Amidra never suggests one.</p>
+    </section>
+    <section class="card">
+      <h2>Body Age, an estimate</h2>
+      <p>A Body Age estimate from your VO2 max in Apple Health, compared with published reference data. The method and its sources are in the app.</p>
+    </section>
+    <section class="card">
+      <h2>An honest library</h2>
+      <p>39 compounds in plain English, each with its evidence level, UK licence status and known risks, and every fact citing a published source.</p>
+    </section>
+    <section class="card">
+      <h2>Private by design</h2>
+      <p>Your health and dose data stays on your iPhone. No account, no cloud copy, and a Face ID lock.</p>
+    </section>
+  </div>
+  <p class="note">Amidra is for adults aged 18 and over. It is not a medical device and does not give medical advice. Speak to your doctor or pharmacist about any medicine.</p>
+  <footer>
+    <nav>
+      <a href="/privacy">Privacy policy</a>
+      <a href="/support">Support</a>
+      <a href="mailto:support@getamidra.com">support@getamidra.com</a>
+    </nav>
+    <p>© 2026 Amidra</p>
+  </footer>
+</main>
+</body>
+</html>
