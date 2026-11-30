@@ -8,72 +8,143 @@
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <style>
-:root { --paper: #F3F4F8; --sheet: #FFFFFF; --ink: #101935; --muted: #5A6280; --line: #DCDFEA; --link: #2B47E8; --gold: #FFC531; --hero-top: #25308A; --hero-bottom: #0B1026; color-scheme: light }
-@media (prefers-color-scheme: dark) { :root { --paper: #0B1026; --sheet: #161D3D; --ink: #F3F4F8; --muted: #A3AAC6; --line: #2A3156; --link: #9AA8FF; color-scheme: dark } }
+/* One dark world, like the app (D68): a hero with three phones, then one idea per section beside its screen. */
+:root { --bg: #000000; --band: #0B1026; --card: #161D3D; --ink: #F5F5F7; --muted: #A1A1AA; --soft: #C7CBE0; --line: #2A3156; --gold: #FFC531; --link: #9AA8FF; color-scheme: dark }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif }
-.wrap { max-width: 880px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)) }
-header { background: linear-gradient(180deg, var(--hero-top), var(--hero-bottom)); color: #FFFFFF; padding-block: 56px 48px; text-align: center }
-header img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45) }
-h1 { font-weight: 900; font-size: clamp(38px, 8vw, 56px); line-height: 1; letter-spacing: -0.02em; margin: 24px 0 6px; text-wrap: balance }
-.kicker { color: var(--gold); font-weight: 700; font-size: 18px; margin: 0 }
-.lead { color: #DDE0FF; font-size: 20px; max-width: 34ch; margin: 18px auto 0; text-wrap: balance }
-.status { display: inline-block; margin-top: 26px; padding: 9px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); color: #FFFFFF; font-weight: 600; font-size: 15px }
-main { padding-block: 40px 24px }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px }
-.grid .card:last-child { grid-column: 1 / -1 }
-.card { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; min-width: 0 }
-h2 { font-weight: 800; font-size: 20px; margin: 0 0 6px }
-.card p { margin: 0; color: var(--muted) }
-.note { color: var(--muted); font-size: 15px; max-width: 66ch; margin: 32px 0 0 }
-footer { border-top: 1px solid var(--line); margin-top: 40px; padding-block: 24px 48px; font-size: 15px; color: var(--muted) }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 8px }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased }
+.wrap { max-width: 1040px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)) }
 a { color: var(--link) }
-a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 4px }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px }
+h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: -0.025em; text-wrap: balance; margin: 0 }
+
+/* Hero */
+.hero { text-align: center; padding-block: 72px 0; background: radial-gradient(60% 45% at 50% 62%, rgba(51, 80, 236, 0.45), rgba(0, 0, 0, 0) 70%), var(--bg); overflow: hidden }
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; font-size: 21px }
+.brand img { width: 44px; height: 44px; border-radius: 10px }
+.hero h1 { font-size: clamp(44px, 9vw, 88px); line-height: 1.02; font-weight: 700; margin-top: 22px }
+.hero h1 span { color: var(--gold) }
+.hero .sub { color: var(--soft); font-size: clamp(19px, 2.6vw, 24px); line-height: 1.35; max-width: 30ch; margin: 22px auto 0 }
+.get { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 32px }
+.store { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 14px; background: var(--ink); color: #000; font-weight: 600; font-size: 17px; text-decoration: none }
+.get small { color: var(--muted); font-size: 14px }
+
+.phones { position: relative; height: clamp(420px, 70vw, 660px); margin-top: 56px }
+.phone { position: absolute; left: 50%; width: clamp(200px, 30vw, 300px); aspect-ratio: 390 / 844; border-radius: clamp(30px, 4.6vw, 46px); background: #1C1C1E; padding: clamp(7px, 1vw, 10px); box-shadow: 0 0 0 1.5px #3A3A3C, 0 40px 80px rgba(0, 0, 0, 0.6) }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: clamp(24px, 3.7vw, 37px) }
+.phone::before { content: ""; position: absolute; top: clamp(14px, 2vw, 20px); left: 50%; transform: translateX(-50%); width: 32%; height: clamp(18px, 2.6vw, 26px); border-radius: 20px; background: #000; z-index: 1 }
+.phone.mid { transform: translateX(-50%); z-index: 2; top: 0 }
+.phone.left { transform: translateX(-112%) rotate(-6deg); top: 9%; z-index: 1; opacity: 0.92 }
+.phone.right { transform: translateX(12%) rotate(6deg); top: 9%; z-index: 1; opacity: 0.92 }
+
+/* Feature rows */
+.feature { padding-block: 96px; border-top: 1px solid #1C1C1E }
+.feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center }
+.feature:nth-of-type(even) .copy { order: 2 }
+.eyebrow { color: var(--gold); font-weight: 600; font-size: 17px; margin: 0 0 10px }
+.feature h2 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; font-weight: 700 }
+.feature p.body { color: var(--soft); font-size: 19px; max-width: 34ch; margin: 18px 0 0 }
+.feature .shot { display: flex; justify-content: center; min-width: 0 }
+.feature .phone { position: relative; left: auto; transform: none; width: min(300px, 78vw) }
+
+/* Closing cards */
+.more { padding-block: 96px; border-top: 1px solid #1C1C1E }
+.more h2 { font-size: clamp(34px, 5vw, 52px); font-weight: 700; text-align: center }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 44px }
+.card { background: var(--card); border-radius: 24px; padding: 28px; min-width: 0 }
+.card h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.015em }
+.card p { margin: 0; color: var(--soft) }
+.again { margin-top: 56px }
+
+footer { border-top: 1px solid #1C1C1E; padding-block: 28px 56px; color: var(--muted); font-size: 14px }
+footer .note { max-width: 70ch; margin: 0 0 18px }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px }
+
+@media (max-width: 760px) {
+  .feature { padding-block: 64px }
+  .feature .wrap { grid-template-columns: 1fr; gap: 36px; text-align: center }
+  .feature:nth-of-type(even) .copy { order: 0 }
+  .feature p.body { margin-left: auto; margin-right: auto }
+  .phone.left, .phone.right { display: none }
+}
 </style>
 </head>
 <body>
-<header>
+<header class="hero">
   <div class="wrap">
-    <img src="/icon.png" alt="The Amidra app icon: a gold ring in three parts">
-    <h1>Amidra</h1>
-    <p class="kicker">Peptide Tracker for iPhone</p>
-    <p class="lead">Train, walk and log your dose: three parts of every day.</p>
-    <span class="status">Coming soon to the App Store</span>
+    <span class="brand"><img src="/icon.png" alt="">Amidra</span>
+    <h1>Make every day <span>gold.</span></h1>
+    <p class="sub">The peptide tracker that coaches the rest. Train, hit your steps and log your dose, and the day turns gold.</p>
+    <div class="get">
+      <span class="store" role="note">Coming soon to the App Store</span>
+      <small>For iPhone</small>
+    </div>
+  </div>
+  <div class="phones" aria-hidden="true">
+    <div class="phone left"><img src="/img/supply.jpg" alt=""></div>
+    <div class="phone mid"><img src="/img/today.jpg" alt=""></div>
+    <div class="phone right"><img src="/img/body-age.jpg" alt=""></div>
   </div>
 </header>
-<main class="wrap">
-  <div class="grid">
-    <section class="card">
-      <h2>Your daily plan</h2>
-      <p>A short plan each day: train, hit your steps and log your dose. Do all three and the day turns gold.</p>
-    </section>
-    <section class="card">
-      <h2>Quick, accurate logging</h2>
-      <p>Log vials, pens and tablets in seconds and see what is left. You enter the dose you were prescribed or set yourself; Amidra never suggests one.</p>
-    </section>
-    <section class="card">
-      <h2>Body Age, an estimate</h2>
-      <p>A Body Age estimate from your VO2 max in Apple Health, compared with published reference data. The method and its sources are in the app.</p>
-    </section>
-    <section class="card">
-      <h2>An honest library</h2>
-      <p>39 compounds in plain English, each with its evidence level, UK licence status and known risks, and every fact citing a published source.</p>
-    </section>
-    <section class="card">
-      <h2>Private by design</h2>
-      <p>Your health and dose data stays on your iPhone. No account, no cloud copy, and a Face ID lock.</p>
-    </section>
-  </div>
-  <p class="note">Amidra is for adults aged 18 and over. It is not a medical device and does not give medical advice. Speak to your doctor or pharmacist about any medicine.</p>
-  <footer>
+
+<main>
+  <section class="feature">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Your supply</p>
+        <h2>Always know what’s left.</h2>
+        <p class="body">Vials, pens and tablets, each counted down from what you log, with use-by dates and a nudge to reorder before you run out. You enter the dose you were prescribed or set yourself; Amidra never suggests one.</p>
+      </div>
+      <div class="shot"><div class="phone"><img src="/img/supply.jpg" alt="Your supply: a pack, a vial and a pen, each with what is left"></div></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Body Age, an estimate</p>
+        <h2>See what your fitness says.</h2>
+        <p class="body">A Body Age estimate from your VO2 max in Apple Health, compared with published reference data, with the method and its sources in the app.</p>
+      </div>
+      <div class="shot"><div class="phone"><img src="/img/body-age.jpg" alt="Body Age, an estimate: a gauge reading 31, with what moves it"></div></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div class="copy">
+        <p class="eyebrow">Progress</p>
+        <h2>Watch the chain grow.</h2>
+        <p class="body">Six weeks of days at a glance, milestones as the gold days add up, and goals for weight, body fat and steps.</p>
+      </div>
+      <div class="shot"><div class="phone"><img src="/img/progress.jpg" alt="Your chain: six weeks of gold days and milestones"></div></div>
+    </div>
+  </section>
+
+  <section class="more">
+    <div class="wrap">
+      <h2>Built to be trusted.</h2>
+      <div class="cards">
+        <div class="card"><h3>An honest library</h3><p>39 compounds in plain English, each with its evidence level, UK licence status and known risks, and every fact citing a published source.</p></div>
+        <div class="card"><h3>Private by design</h3><p>Your health and dose data stays on your iPhone. No account, no cloud copy, and a Face ID lock.</p></div>
+        <div class="card"><h3>Works with Apple Health</h3><p>Reads your steps, workouts and body measurements on the phone, so your plan and progress fill in by themselves.</p></div>
+      </div>
+      <div class="get again">
+        <span class="store" role="note">Coming soon to the App Store</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="note">Amidra is for adults aged 18 and over. It is not a medical device and does not give medical advice. Speak to your doctor or pharmacist about any medicine. The screens show example data.</p>
     <nav>
       <a href="/privacy">Privacy policy</a>
       <a href="/support">Support</a>
       <a href="mailto:support@getamidra.com">support@getamidra.com</a>
     </nav>
     <p>© 2026 Amidra</p>
-  </footer>
-</main>
+  </div>
+</footer>
 </body>
 </html>
