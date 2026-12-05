@@ -4,13 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amidra privacy policy</title>
+<meta name="description" content="How Amidra keeps your health and dose data on your iPhone, and the little that leaves it.">
+<link rel="icon" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
 <style>
 :root { --paper: #F3F4F8; --sheet: #FFFFFF; --ink: #101935; --muted: #5A6280; --line: #DCDFEA; --cobalt: #2B47E8; --lilac: #DDE0FF; --link: #2B47E8; color-scheme: light }
 @media (prefers-color-scheme: dark) { :root { --paper: #0B1026; --sheet: #161D3D; --ink: #F3F4F8; --muted: #A3AAC6; --line: #2A3156; --cobalt: #3350EC; --link: #9AA8FF; color-scheme: dark } }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif }
-header { background: var(--cobalt); color: #FFFFFF; padding: 48px max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left)) }
-header div, main { max-width: 720px; margin: 0 auto }
+p, li { text-wrap: pretty }
+header { background: var(--cobalt); color: #FFFFFF; padding: 20px max(20px, env(safe-area-inset-right)) 28px max(20px, env(safe-area-inset-left)) }
+/* The header's text lines up with the body text: main has its 20 px padding inside its 720 px. */
+header div { max-width: 680px; margin: 0 auto }
+main { max-width: 720px; margin: 0 auto }
+.home { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 18px; color: #FFFFFF; font-weight: 600; text-decoration: none }
+.home img { width: 32px; height: 32px; border-radius: 8px }
+.home:focus-visible, header a:focus-visible { outline: 2px solid #FFFFFF; outline-offset: 3px; border-radius: 8px }
 h1 { font-weight: 900; font-size: clamp(34px, 7vw, 46px); line-height: 1; letter-spacing: -0.02em; margin: 0 0 10px }
 header p { color: var(--lilac); margin: 0 }
 main { padding: 8px max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)) }
@@ -20,72 +29,116 @@ a { color: var(--link) }
 .card { background: var(--sheet); border: 1px solid var(--line); border-radius: 18px; padding: 4px 20px; margin-top: 20px }
 .muted { color: var(--muted); font-size: 15px }
 table { border-collapse: collapse; width: 100%; font-size: 15px } th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line) }
+tr:last-child td { border-bottom: 0 }
+button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--link); background: var(--sheet); color: var(--link); cursor: pointer }
+button[aria-pressed="true"] { background: var(--link); color: var(--sheet) }
+button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px }
+.foot { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 48px; padding-top: 6px; border-top: 1px solid var(--line); max-width: none }
+.foot a { display: inline-block; padding: 10px 0 }
+/* On a phone the table reads as stacked rows: the service, what it gets, then why. */
+@media (max-width: 600px) {
+  table, tbody, tr, th, td { display: block }
+  tr:first-child { display: none }
+  td { border: 0; padding: 4px 0 }
+  td:first-child { font-weight: 700; padding-top: 14px }
+  td[data-label]::before { content: attr(data-label) ": "; font-weight: 600 }
+  tr { border-bottom: 1px solid var(--line); padding-bottom: 10px }
+  tr:last-child { border-bottom: 0 }
+}
 </style>
 </head>
 <body>
 <header><div>
+  <a class="home" href="/"><img src="/icon.png" alt="">Amidra</a>
   <h1>Privacy policy</h1>
   <p>Amidra keeps your health and dose data on your iPhone. This page says what that means, and the little that leaves it.</p>
 </div></header>
 <main>
-  <p class="muted">Last updated 21 November 2026.</p>
+  <p class="muted">Last updated 5 December 2026.</p>
 
   <h2>Who we are</h2>
-  <p>Amidra is a health and fitness app business based in the United Kingdom. Amidra is the data controller for the small amount of data described below. You can contact us at <a href="mailto:support@getamidra.com">support@getamidra.com</a>.</p>
+  <p>Amidra is the trading name of the UK-based developer of the Amidra app. Amidra is the data controller for the personal data described below; in this policy, “Amidra”, “we” and “us” mean that developer. Amidra’s App Store page shows the developer’s name. Contact us at <a href="mailto:support@getamidra.com">support@getamidra.com</a>.</p>
+  <!-- ICO registration (docs/APP_STORE.md, section 5): only once the data protection fee is paid, add a sentence here with the real number: "We are registered with the Information Commissioner’s Office as a data controller, number ZB…" Until then the policy claims no registration. -->
 
   <h2>What stays on your iPhone</h2>
-  <p>Everything you enter or that Amidra reads from Apple Health is stored only in a database on your iPhone. It is never sent to us or anyone else. That includes:</p>
+  <p>Everything you enter in Amidra is stored only in a database on your iPhone. What Amidra reads from Apple Health is read on your iPhone when a screen needs it, and is not copied into Amidra. None of it is sent to us or anyone else, unless you choose to export it or email it. What Amidra stores includes:</p>
   <ul>
-    <li>the compounds you take, your vials, doses, injection sites, schedules and reminders</li>
+    <li>the compounds you take, your vials, pens and packs, doses, injection sites, schedules, breaks and reminders</li>
     <li>side effects you log</li>
-    <li>your goal, gym days, step and protein targets, and the days you tick off</li>
-    <li>weight, body fat and waist measurements</li>
-    <li>your Body Age estimate and the answers behind it</li>
+    <li>your goal, gym days, and your step, protein, weight and body fat targets, and the days you tick off</li>
+    <li>weight, body fat and waist measurements, and any VO2 max you add</li>
+    <li>the sex and year of birth you give for Body Age</li>
   </ul>
   <p>There is no account and no cloud copy. Reminders are scheduled on your iPhone, and their text never names a compound or an amount. Face ID is handled by iOS; Amidra never sees your face data.</p>
-  <p>If your iPhone backs up to iCloud or a computer, that backup can include Amidra's data, protected by your Apple backup settings.</p>
+  <p>If your iPhone backs up to iCloud or a computer, the backup includes Amidra’s data. Apple encrypts iCloud backups; turn on Advanced Data Protection if you want them end-to-end encrypted.</p>
 
   <h2>Apple Health</h2>
-  <p>With your permission, Amidra reads steps, workouts, weight, body fat, lean mass, waist, height, VO2 max, resting heart rate, heart rate variability, sleep, sex and date of birth from Apple Health. It writes back only the weight and body fat you enter in Amidra. All of this happens on your iPhone. Health data is never used for advertising, never sold and never leaves your phone. You can change what Amidra reads in the Health app at any time.</p>
+  <p>With your permission, Amidra reads steps, workouts, weight, body fat, lean mass, waist, height, VO2 max, resting heart rate, heart rate variability, sleep, sex and date of birth (Amidra uses only the year) from Apple Health. It writes back only the weight and body fat you enter in Amidra. All of this happens on your iPhone. Health data is never used for advertising or marketing, never sold, never sent to PostHog or RevenueCat, and only leaves your iPhone if you export it or send it yourself. You can change what Amidra reads in the Health app at any time.</p>
 
   <h2>What leaves your iPhone</h2>
   <div class="card">
   <table>
     <tr><th>Service</th><th>What it gets</th><th>Why</th></tr>
-    <tr><td>Apple (App Store)</td><td>Your subscription and payment, as for any App Store app. Apple handles payment; we never see your card.</td><td>To sell and renew the subscription</td></tr>
-    <tr><td>RevenueCat</td><td>An anonymous app ID and your subscription receipt. No name, email or health data.</td><td>To check that your subscription is active and to restore it on a new phone</td></tr>
-    <tr><td>PostHog (servers in the EU)</td><td>Five kinds of anonymous event: a screen was opened (its name only), the subscription page was shown, a trial started, a purchase, a restore, with the plan chosen. An anonymous ID. Never health, dose or compound data. PostHog also adds basic device details to each event: app version, device model, iOS version, language, time zone and screen size. Your IP address is not used to find your location.</td><td>To count how the app is used, so we know whether to keep building it. You can turn this off.</td></tr>
+    <tr><td>Apple (App Store)</td><td data-label="What it gets">Your subscription and payment, as for any App Store app. Apple handles payment; we never see your card.</td><td data-label="Why">To sell and renew the subscription</td></tr>
+    <tr><td>RevenueCat (United States)</td><td data-label="What it gets">A random app ID made by RevenueCat, your App Store receipt (which shows your subscription and its dates), and basic device details: iOS and app version, language and App Store country. Like any server, it sees your IP address when the app connects. No name, email or health data.</td><td data-label="Why">To check that your subscription is active and to restore it on a new phone</td></tr>
+    <tr><td>PostHog (servers in the EU)</td><td data-label="What it gets">Five kinds of event: a screen was opened (its name only), the subscription page was shown, a trial started or a purchase (each with the plan chosen), and a restore. A random ID made on your iPhone, which is not linked to your name, Apple Account or anything else that identifies you. Never health, dose or compound data. PostHog also adds basic device details to each event: app version, device model, iOS version, language, time zone and screen size. PostHog is set to discard your IP address and does not use it to find your location.</td><td data-label="Why">To see how the app is used, so we can improve it. You can turn this off.</td></tr>
+    <tr><td>Email (ImprovMX and our email provider)</td><td data-label="What it gets">ImprovMX forwards our mail to our email provider. Only if you email us, including from Contact support, Report an error or Tell us what you take in the app: your email address, your name if your email app shows it, and what you write. A Report an error email names the library entry in its subject.</td><td data-label="Why">To answer you</td></tr>
+    <tr><td>GitHub Pages (United States; hosts this website)</td><td data-label="What it gets">Like any web host, it receives your IP address and browser details when you open a page, and keeps them in its server logs for security.</td><td data-label="Why">To show you this website</td></tr>
   </table>
   </div>
-  <p><strong>Anonymous usage stats</strong> is a switch on the You screen. It is on when you install Amidra. Turn it off and Amidra stops sending anything to PostHog. Each event is sent as it happens, so nothing is held back to send later.</p>
-  <p>We keep anonymous usage stats for 12 months, then they are deleted. RevenueCat keeps receipt records for as long as they are needed to run the subscription.</p>
+  <p><strong>Anonymous usage stats</strong> is a switch on the You screen. The <strong>Before you start</strong> page tells you about it, and nothing is sent until you have accepted that page. After that the switch is on until you turn it off. Each event is sent as it happens; if your iPhone is offline, it waits on your iPhone until you are next online. Turn the switch off and Amidra stops recording events and deletes any still waiting, so nothing held back is sent later.</p>
+  <p>We call them anonymous because they never carry your name, contact details or anything you log. Because each event carries a random ID, UK law still treats them as personal data, and we protect them as such.</p>
+
+  <h2>How our providers protect it</h2>
+  <p>RevenueCat, PostHog, ImprovMX and our email provider handle this data only on our instructions, under contracts that require at least the protection this policy describes, and may not use it for their own purposes. Apple and GitHub handle data under their own privacy policies.</p>
+  <p>PostHog keeps data in the EU, which UK law recognises as giving adequate protection. RevenueCat and GitHub are in the United States, and some providers may reach data from outside the UK for support. Where data leaves the UK, it goes only to a country UK law recognises as adequate, or under the UK’s International Data Transfer Agreement or Addendum.</p>
+
+  <h2 id="website">This website</h2>
+  <p>getamidra.com is hosted by GitHub Pages. It has no analytics, sets no cookies and saves nothing in your browser. GitHub receives your IP address and browser details when you open a page, as the table above says.</p>
 
   <h2>What we never collect</h2>
   <ul>
-    <li>Your name, email address, phone number or contacts</li>
-    <li>Your location</li>
-    <li>Any health, dose, compound, side-effect or goal data</li>
+    <li>Your name, email address or phone number, unless you email us</li>
+    <li>Your contacts or your precise location</li>
+    <li>Any health, dose, compound, side-effect or goal data, unless you choose to put it in an email to us</li>
     <li>Anything for advertising. We do not track you across other apps or websites, and we never sell data.</li>
   </ul>
 
   <h2>Our legal basis</h2>
-  <p>Under UK GDPR, we process the subscription data to provide the app you pay for (contract), and anonymous usage stats because we have a legitimate interest in understanding how the app is used, which you can switch off at any time. Health data is special category data; it stays on your device and we never process it ourselves.</p>
+  <p>Under UK GDPR we rely on:</p>
+  <ul>
+    <li><strong>Contract</strong>, to check and restore the subscription you pay for (RevenueCat).</li>
+    <li><strong>Legitimate interests</strong>, for usage stats from the app (to see how it is used, so we can improve it), and to answer your emails. You can object at any time: switch usage stats off, or write to us.</li>
+  </ul>
+  <p>Health data is special category data. It stays on your iPhone and we never receive it. If you choose to send us health details by email, we treat sending them as your explicit consent to our using them only to answer you. You can withdraw that consent at any time by asking us to delete them, and we will.</p>
+  <p>Usage stats rely on the exception in the Privacy and Electronic Communications Regulations for statistics that help improve a service: we tell you about them here and in the app, and you can switch them off for free at any time.</p>
+  <p>You don’t have to give us any of this. Without the App Store receipt, Amidra can’t check your subscription; everything else is optional. We make no decisions about you by automated means.</p>
+
+  <h2>How long we keep it</h2>
+  <ul>
+    <li>Usage stats from the app: 12 months, then deleted.</li>
+    <li>Subscription records at RevenueCat: for as long as we use RevenueCat, so restores, refunds and our accounts work. Ask us and we will delete yours; send the Order ID from Apple’s receipt email so we can find it.</li>
+    <li>Emails to support: up to 2 years after our last reply, then deleted.</li>
+    <li>This website’s server logs: as set by GitHub in its privacy statement.</li>
+  </ul>
 
   <h2>Your data, your choice</h2>
   <ul>
-    <li><strong>Export:</strong> on the You screen, Export everything gives you a CSV file, and Export a summary for your doctor gives you a PDF.</li>
-    <li><strong>Delete:</strong> on the You screen, Delete all my data wipes everything on your iPhone. Deleting the app does the same.</li>
-    <li><strong>Usage stats:</strong> switch Anonymous usage stats off on the You screen.</li>
+    <li><strong>Export:</strong> on the You screen, <strong>Export everything</strong> gives you a CSV file, and <strong>Summary for your doctor</strong> gives you a PDF.</li>
+    <li><strong>Delete:</strong> on the You screen, <strong>Delete all my data</strong> deletes everything you entered in Amidra and its settings on your iPhone, and gives usage stats a new random ID. It does not delete your subscription record, which Apple and RevenueCat keep on your iPhone and on their servers, with RevenueCat’s random app ID: you have paid for the subscription, and Amidra needs that record to keep it working. A choice to turn usage stats off is kept too. Deleting the app removes everything Amidra keeps on your iPhone; to have RevenueCat’s record deleted as well, ask us (see How long we keep it). Weight and body fat that Amidra saved to Apple Health stay in the Health app, and iPhone backups keep their copy until they are replaced.</li>
+    <li><strong>Usage stats:</strong> switch <strong>Anonymous usage stats</strong> off on the You screen.</li>
   </ul>
 
   <h2>Your rights</h2>
-  <p>Under UK GDPR you have the right to ask what data we hold about you, to have it corrected or deleted, to object to its use and to restrict it. Because Amidra has no account, we hold almost nothing that can be linked to you; write to <a href="mailto:support@getamidra.com">support@getamidra.com</a> and we will help. If you are unhappy with how we handle your data, you can complain to the Information Commissioner's Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+  <p>Under UK GDPR you have the right to ask for a copy of the data we hold about you, to have it corrected or deleted, to restrict or object to its use, and to receive it in a form you can take elsewhere. Because Amidra has no account, we hold almost nothing that can be linked to you. To help us find it, send the Order ID from Apple’s receipt email, or write from the address you emailed us from. Write to <a href="mailto:support@getamidra.com">support@getamidra.com</a> and we will reply within one month. If you are unhappy with how we handle your data, tell us first, at the same address: we will acknowledge your complaint within 30 days and tell you what we have done about it. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a> or on <a href="tel:+443031231113">0303 123 1113</a>.</p>
 
   <h2>Adults only</h2>
-  <p>Amidra is for adults aged 18 and over. We do not knowingly collect data from anyone younger.</p>
+  <p>Amidra is for adults aged 18 and over. We do not knowingly collect data from anyone younger. If you think someone under 18 has sent us data, email us and we will delete it.</p>
 
   <h2>Changes</h2>
-  <p>If this policy changes, we will update the date at the top and say what changed in the app's release notes.</p>
+  <p>If this policy changes, we will update the date at the top and say what changed in the app’s release notes.</p>
+
+  <p class="muted foot"><a href="/">Amidra home</a> <a href="/support">Support</a> <a href="mailto:support@getamidra.com">support@getamidra.com</a></p>
 </main>
 </body>
 </html>

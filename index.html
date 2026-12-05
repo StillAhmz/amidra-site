@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Amidra – Peptide Tracker</title>
 <meta name="description" content="Amidra is a training and peptide tracker for iPhone: a daily plan, quick dose logging for vials, pens and tablets, a Body Age estimate and an honest library.">
+<meta property="og:title" content="Amidra – Peptide Tracker">
+<meta property="og:description" content="A training and peptide tracker for iPhone: a daily plan, quick dose logging, a Body Age estimate and an honest library.">
+<meta property="og:image" content="https://getamidra.com/icon.png">
+<meta property="og:url" content="https://getamidra.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <style>
-/* One dark world, like the app (D68): a hero with three phones, then one idea per section beside its screen. */
+/* Always dark (the app follows the iPhone since D78; the site keeps the dark look): a hero with three phones, then one idea per section beside its screen. */
 :root { --bg: #000000; --band: #0B1026; --card: #161D3D; --ink: #F5F5F7; --muted: #A1A1AA; --soft: #C7CBE0; --line: #2A3156; --gold: #FFC531; --link: #9AA8FF; color-scheme: dark }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased }
+p { text-wrap: pretty }
 .wrap { max-width: 1040px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left)); padding-right: max(22px, env(safe-area-inset-right)) }
 a { color: var(--link) }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 6px }
@@ -25,10 +32,12 @@ h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Sego
 .hero h1 span { color: var(--gold) }
 .hero .sub { color: var(--soft); font-size: clamp(19px, 2.6vw, 24px); line-height: 1.35; max-width: 30ch; margin: 22px auto 0 }
 .get { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 32px }
-.store { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 14px; background: var(--ink); color: #000; font-weight: 600; font-size: 17px; text-decoration: none }
+/* A label, not a button: the app is not out yet, so it has no border to look tappable. Swap it for a real App Store link at launch. */
+.store { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0; background: transparent; color: var(--ink); border: 0; font-weight: 600; font-size: 16px }
 .get small { color: var(--muted); font-size: 14px }
 
-.phones { position: relative; height: clamp(420px, 70vw, 660px); margin-top: 56px }
+/* The phones fade out at the bottom, so the tilted side phones never end on a hard edge. */
+.phones { position: relative; height: clamp(450px, 70vw, 660px); margin-top: 56px; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent) }
 .phone { position: absolute; left: 50%; width: clamp(200px, 30vw, 300px); aspect-ratio: 390 / 844; border-radius: clamp(30px, 4.6vw, 46px); background: #1C1C1E; padding: clamp(7px, 1vw, 10px); box-shadow: 0 0 0 1.5px #3A3A3C, 0 40px 80px rgba(0, 0, 0, 0.6) }
 .phone img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: clamp(24px, 3.7vw, 37px) }
 .phone::before { content: ""; position: absolute; top: clamp(14px, 2vw, 20px); left: 50%; transform: translateX(-50%); width: 32%; height: clamp(18px, 2.6vw, 26px); border-radius: 20px; background: #000; z-index: 1 }
@@ -38,33 +47,38 @@ h1, h2 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Sego
 
 /* Feature rows */
 .feature { padding-block: 96px; border-top: 1px solid #1C1C1E }
-.feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center }
+.feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; justify-items: center }
+.feature .copy { max-width: 420px }
 .feature:nth-of-type(even) .copy { order: 2 }
 .eyebrow { color: var(--gold); font-weight: 600; font-size: 17px; margin: 0 0 10px }
 .feature h2 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; font-weight: 700 }
 .feature p.body { color: var(--soft); font-size: 19px; max-width: 34ch; margin: 18px 0 0 }
 .feature .shot { display: flex; justify-content: center; min-width: 0 }
 .feature .phone { position: relative; left: auto; transform: none; width: min(300px, 78vw) }
+.nb { white-space: nowrap }
 
 /* Closing cards */
 .more { padding-block: 96px; border-top: 1px solid #1C1C1E }
 .more h2 { font-size: clamp(34px, 5vw, 52px); font-weight: 700; text-align: center }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 44px }
 .card { background: var(--card); border-radius: 24px; padding: 28px; min-width: 0 }
-.card h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: -0.015em }
-.card p { margin: 0; color: var(--soft) }
+.card h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance }
+.card p { margin: 0; color: var(--soft); text-wrap: pretty }
 .again { margin-top: 56px }
 
 footer { border-top: 1px solid #1C1C1E; padding-block: 28px 56px; color: var(--muted); font-size: 14px }
-footer .note { max-width: 70ch; margin: 0 0 18px }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px }
+footer .note { max-width: 70ch; margin: 0 0 8px }
+footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; margin-bottom: 4px }
+footer nav a { display: inline-block; padding: 12px 0 }
 
 @media (max-width: 760px) {
-  .feature { padding-block: 64px }
+  /* On a phone the hero is words only: its three tilted phones need a wider screen, and the Today screen follows right below. */
+  .hero { padding-bottom: 56px }
+  .phones { display: none }
+  .feature, .more { padding-block: 64px }
   .feature .wrap { grid-template-columns: 1fr; gap: 36px; text-align: center }
   .feature:nth-of-type(even) .copy { order: 0 }
   .feature p.body { margin-left: auto; margin-right: auto }
-  .phone.left, .phone.right { display: none }
 }
 </style>
 </head>
@@ -73,7 +87,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px 
   <div class="wrap">
     <span class="brand"><img src="/icon.png" alt="">Amidra</span>
     <h1>Make every day <span>gold.</span></h1>
-    <p class="sub">The peptide tracker that coaches the rest. Train, hit your steps and log your dose, and the day turns gold.</p>
+    <p class="sub">The peptide tracker that coaches your training, steps and protein too. Train, hit your steps and log any dose due, and the day turns gold.</p>
     <div class="get">
       <span class="store" role="note">Coming soon to the App Store</span>
       <small>For iPhone</small>
@@ -81,7 +95,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px 
   </div>
   <div class="phones" aria-hidden="true">
     <div class="phone left"><img src="/img/supply.jpg" alt=""></div>
-    <div class="phone mid"><img src="/img/today.jpg" alt=""></div>
+    <div class="phone mid"><img src="/img/progress.jpg" alt=""></div>
     <div class="phone right"><img src="/img/body-age.jpg" alt=""></div>
   </div>
 </header>
@@ -90,11 +104,22 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px 
   <section class="feature">
     <div class="wrap">
       <div class="copy">
+        <p class="eyebrow">Today</p>
+        <h2>One screen for the whole day.</h2>
+        <p class="body">Your doses at their times, today’s training and steps, and protein if you track it. Log a dose in seconds, swipe to skip one if you need to, and the day turns gold when it’s done.</p>
+      </div>
+      <div class="shot"><div class="phone"><img src="/img/today.jpg" alt="Today: this week’s beads, rings for training, steps and dose, the day’s dose logged at its time, and today’s training"></div></div>
+    </div>
+  </section>
+
+  <section class="feature">
+    <div class="wrap">
+      <div class="copy">
         <p class="eyebrow">Your supply</p>
         <h2>Always know what’s left.</h2>
-        <p class="body">Vials, pens and tablets, each counted down from what you log, with use-by dates and a nudge to reorder before you run out. You enter the dose you were prescribed or set yourself; Amidra never suggests one.</p>
+        <p class="body">Vials, pens and tablets, each counted down from what you log, with days left, use-by dates, and a reminder you can turn on when one runs low. You enter the dose you were prescribed or set yourself; Amidra never suggests one.</p>
       </div>
-      <div class="shot"><div class="phone"><img src="/img/supply.jpg" alt="Your supply: a pack, a vial and a pen, each with what is left"></div></div>
+      <div class="shot"><div class="phone"><img src="/img/supply.jpg" alt="A vial’s own page: a drawing of how full it is, how much is left, the doses left and its use-by date, then its schedule and recent logs"></div></div>
     </div>
   </section>
 
@@ -103,9 +128,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px 
       <div class="copy">
         <p class="eyebrow">Body Age, an estimate</p>
         <h2>See what your fitness says.</h2>
-        <p class="body">A Body Age estimate from your VO2 max in Apple Health, compared with published reference data, with the method and its sources in the app.</p>
+        <p class="body">A Body Age estimate from your <span class="nb">VO2 max</span>, compared with published reference data, with the method and its sources in the app. It reads Cardio Fitness from Apple Health, or you can add a <span class="nb">VO2 max</span> from WHOOP, Garmin, a gym or a lab test.</p>
       </div>
-      <div class="shot"><div class="phone"><img src="/img/body-age.jpg" alt="Body Age, an estimate: a gauge reading 31, with what moves it"></div></div>
+      <div class="shot"><div class="phone"><img src="/img/body-age.jpg" alt="Body Age, an estimate: a gauge showing 48 at age 52, the trend since July, and fitness as the first thing that moves it"></div></div>
     </div>
   </section>
 
@@ -114,9 +139,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px 
       <div class="copy">
         <p class="eyebrow">Progress</p>
         <h2>Watch the chain grow.</h2>
-        <p class="body">Six weeks of days at a glance, milestones as the gold days add up, and goals for weight, body fat and steps.</p>
+        <p class="body">Your chain of gold days, weight, steps and resting heart rate at a glance, with goals for weight, body fat and steps. After two weeks, Insights shows what changed since you started.</p>
       </div>
-      <div class="shot"><div class="phone"><img src="/img/progress.jpg" alt="Your chain: six weeks of gold days and milestones"></div></div>
+      <div class="shot"><div class="phone"><img src="/img/progress.jpg" alt="Progress: the chain of gold days, and cards for Body Age, weight, steps, resting heart rate and Insights"></div></div>
     </div>
   </section>
 
@@ -124,9 +149,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 10px 
     <div class="wrap">
       <h2>Built to be trusted.</h2>
       <div class="cards">
-        <div class="card"><h3>An honest library</h3><p>39 compounds in plain English, each with its evidence level, UK licence status and known risks, and every fact citing a published source.</p></div>
-        <div class="card"><h3>Private by design</h3><p>Your health and dose data stays on your iPhone. No account, no cloud copy, and a Face ID lock.</p></div>
-        <div class="card"><h3>Works with Apple Health</h3><p>Reads your steps, workouts and body measurements on the phone, so your plan and progress fill in by themselves.</p></div>
+        <div class="card"><h3>An honest library</h3><p>39 compounds and 2 blends in plain English, each with its evidence level, where it’s approved, how far testing has got and known risks, and every fact citing a published source.</p></div>
+        <div class="card"><h3>Your schedule, your way</h3><p>Every day, weekly, some days or every few days. Add breaks if your plan has them, and Today and your reminders follow.</p></div>
+        <div class="card"><h3>Reminders kept private</h3><p>A nudge 30 minutes before a dose is due, and another if it’s still not logged. Your Lock Screen never shows what you take or how much.</p></div>
+        <div class="card"><h3>Private by design</h3><p>Your health and dose data stays on your iPhone. No account, no cloud copy, and a Face ID lock. Export it all as a CSV file, or a PDF summary for your doctor.</p></div>
+        <div class="card"><h3>Works with Apple Health</h3><p>Reads your steps, workouts, sleep, resting heart rate and body measurements on your iPhone, so your steps and progress fill in by themselves.</p></div>
+        <div class="card"><h3>Side effects, side by side</h3><p>Note how you feel in a few taps, and see it next to what you were taking.</p></div>
       </div>
       <div class="get again">
         <span class="store" role="note">Coming soon to the App Store</span>
